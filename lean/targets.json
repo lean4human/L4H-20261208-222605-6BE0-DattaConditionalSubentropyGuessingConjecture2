@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-222605-6BE0-DattaConditionalSubentropyGuessingConjecture2",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that every finite classical–quantum state satisfies the following bound.\n$$\nQ(X\\mid B)=Q(\\rho_{XB})-Q(\\rho_B)\\leq -\\ln p_{\\mathrm{guess}}(X\\mid B).\n$$\n\nThe right-hand side is the conditional min-entropy $H_{\\min}(X\\mid B)$ by Eq. (17).",
+          "title": "Datta–Dorlas–Jozsa–Benatti Conjecture 2 on conditional subentropy and guessing probability",
+          "value": "The inequality bounds the best success probability for guessing a classical register from quantum side information using the subentropies of the joint state and quantum marginal."
+        },
+        "zh": {
+          "statement": "证明每个有限经典–量子态均满足下列不等式。\n$$\nQ(X\\mid B)=Q(\\rho_{XB})-Q(\\rho_B)\\leq -\\ln p_{\\mathrm{guess}}(X\\mid B).\n$$\n\n式（17）给出右端等于条件最小熵 $H_{\\min}(X\\mid B)$。",
+          "title": "Datta–Dorlas–Jozsa–Benatti 猜想 2 关于条件子熵的猜测概率界",
+          "value": "该不等式利用联合态与量子边缘态的子熵，给出从量子旁信息猜测经典寄存器的最优成功概率上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nilanjana Datta",
+          "Tony Dorlas",
+          "Richard Jozsa",
+          "Fabio Benatti"
+        ],
+        "locator": "arXiv:1310.1312v1, §2.5.1, p. 9, Conjecture 2 immediately after Eq. (17). Subentropy is given by Eqs. (2)–(4), p. 2, and the c-q state and conditional subentropy by Eqs. (13)–(14), p. 8.",
+        "path": "README.md",
+        "prior_credit": "Datta, Dorlas, Jozsa and Benatti posed the general inequality and gave a proof for two pure conditional states in Proposition 6 and the appendix. Equation (17) credits König, Renner and Schaffner for the operational formula for conditional min-entropy. TrureTuring issue #18776 gives a written argument for the stronger linear bound. TrureTuring's ConditionalSubentropyGuessingBound.result proves the full inequality with the source's simplex integral. It uses POVMGram.cq_conditional_subentropy_guessing, which additionally gives the sharper upper bound by one minus the guessing probability.",
+        "revision": "2f562967e8568a814849ba726ac36c6730a81fe5",
+        "sha256": "65ec5c60a667a3092617ccfb2735af8a9d4f602a34a2643c7d24cf884acb098d"
+      },
+      "state": "preparing",
+      "target_digest": "804f34c84399a6cc8e2e80db99ab43bf48c9c6fae68ac72af2252f7264fa786c"
+    }
+  }
 }
