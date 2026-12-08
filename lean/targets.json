@@ -24,6 +24,30 @@
           "value": "该不等式利用联合态与量子边缘态的子熵，给出从量子旁信息猜测经典寄存器的最优成功概率上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero priors give zero positive blocks. Singular and mixed states, repeated or zero eigenvalues, and one-dimensional or singleton systems are allowed. The normalized simplex in dimension one has one point and the harmonic correction is empty.",
+        "correspondence": {
+          "conclusion": "For every such state, Q(ρ_XB) − Q(ρ_B) ≤ −ln p_guess(X|B).",
+          "correspondence": "A_x = p_x ρ_B^x, with p_x the trace of A_x in the reverse direction. The joint block matrix differs from the source tensor ordering by a basis permutation. The compact finite POVM set has a maximum, equal to the real supremum of its real trace scores.",
+          "definitions": "Equations (2)–(4) use the full spectrum, the first d−1 simplex coordinates with factorial density, and the harmonic correction. Equations (13)–(14) take the joint-minus-marginal difference. The optimization ranges over all POVMs on B with labels in X.",
+          "hypotheses": "Positive semidefiniteness of each block and total trace one are equivalent to a normalized classical–quantum ensemble. At a zero-trace block any density state can represent the zero prior.",
+          "reviewer": "site-review-f4XOkdrWSs6ezB0AvXjIcwqnmKiSYjxjhctpl49zl7o",
+          "scope": "The original logarithmic form in Conjecture 2, including all admissible finite classical–quantum states. The following exponential inequality is equivalent. Conjecture 1 concerns a different bipartite inequality.",
+          "source_statement": "arXiv:1310.1312v1, 4 October 2013, §2.5.1, printed and PDF p. 9, Conjecture 2 immediately after Eq. (17)."
+        },
+        "dependencies": "The target uses Mathlib finite matrices, Hermitian eigenvalues, Real.negMulLog, Lebesgue integration, and Real.log. Equation (17) supplies the source identification of minus the logarithm with conditional min-entropy.",
+        "domains": "Every finite X and every finite basis of a complex B, with all normalized positive block families.",
+        "evidence": {
+          "audit_sha256": "454b0efb64f563972bc60e88d5b2f0422be92f8c359a091dfe0ecb76798e3491",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9f8226f0b027940d6f3c76c1c2e8d9703529b7b015a31d0126f72d1550c1e06e"
+        },
+        "nonvacuity": "Trace one forces the alphabet and Hilbert-space basis to be nonempty. Singleton X and B with the sole block equal to the unit matrix is an admissible instance. A deterministic guess at a positive-prior label makes the optimum positive.",
+        "preparer": "site-publication-2f562967e8568a814849ba726ac36c6730a81fe5",
+        "reviewer": "site-review-f4XOkdrWSs6ezB0AvXjIcwqnmKiSYjxjhctpl49zl7o",
+        "source_sha256": "65ec5c60a667a3092617ccfb2735af8a9d4f602a34a2643c7d24cf884acb098d",
+        "target_digest": "804f34c84399a6cc8e2e80db99ab43bf48c9c6fae68ac72af2252f7264fa786c"
+      },
       "source": {
         "authors": [
           "Nilanjana Datta",
@@ -37,7 +61,7 @@
         "revision": "2f562967e8568a814849ba726ac36c6730a81fe5",
         "sha256": "65ec5c60a667a3092617ccfb2735af8a9d4f602a34a2643c7d24cf884acb098d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "804f34c84399a6cc8e2e80db99ab43bf48c9c6fae68ac72af2252f7264fa786c"
     }
   }
