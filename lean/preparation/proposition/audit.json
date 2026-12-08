@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero priors give zero positive blocks. Singular and mixed states, repeated or zero eigenvalues, and one-dimensional or singleton systems are allowed. The normalized simplex in dimension one has one point and the harmonic correction is empty.",
+      "clause": "cq-state",
+      "conclusion": "Trace one ensures both dimensions are positive. Every ensemble yields these blocks and every admissible block family is an ensemble.",
+      "definitions": "The positive blocks encode the weighted conditional states. Block diagonal and sum represent the joint state and quantum marginal.",
+      "dependencies": "The target uses Mathlib finite matrices, Hermitian eigenvalues, Real.negMulLog, Lebesgue integration, and Real.log. Equation (17) supplies the source identification of minus the logarithm with conditional min-entropy.",
+      "hypotheses": "Positive semidefiniteness of each block and total trace one are equivalent to a normalized classical–quantum ensemble. At a zero-trace block any density state can represent the zero prior.",
+      "nonvacuity": "Trace one forces the alphabet and Hilbert-space basis to be nonempty. Singleton X and B with the sole block equal to the unit matrix is an admissible instance. A deterministic guess at a positive-prior label makes the optimum positive.",
+      "quantifiers": "Every finite X and every finite basis of a complex B, with all normalized positive block families.",
+      "scope_and_credit": "Nilanjana Datta, Tony Dorlas, Richard Jozsa and Fabio Benatti posed the conjecture in 2013. Their Proposition 6 and Appendix prove the case of two pure conditional states. Equation (17) uses the identity of König, Renner and Schaffner. TrureTuring issue #18776 gives a later written argument for the stronger linear bound. The fixed TrureTuring declaration ConditionalSubentropyGuessingBound.result proves the full logarithmic inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero priors give zero positive blocks. Singular and mixed states, repeated or zero eigenvalues, and one-dimensional or singleton systems are allowed. The normalized simplex in dimension one has one point and the harmonic correction is empty.",
+      "clause": "subentropy",
+      "conclusion": "The integrand is continuous at zero and uses all d Hermitian eigenvalues, including multiplicities.",
+      "definitions": "The last coordinate is the remaining mass. Product Lebesgue volume in the first d−1 coordinates is multiplied by (d−1)!, and the sum from 2 through d is subtracted.",
+      "dependencies": "The target uses Mathlib finite matrices, Hermitian eigenvalues, Real.negMulLog, Lebesgue integration, and Real.log. Equation (17) supplies the source identification of minus the logarithm with conditional min-entropy.",
+      "hypotheses": "Positive semidefiniteness of each block and total trace one are equivalent to a normalized classical–quantum ensemble. At a zero-trace block any density state can represent the zero prior.",
+      "nonvacuity": "Trace one forces the alphabet and Hilbert-space basis to be nonempty. Singleton X and B with the sole block equal to the unit matrix is an admissible instance. A deterministic guess at a positive-prior label makes the optimum positive.",
+      "quantifiers": "Every finite X and every finite basis of a complex B, with all normalized positive block families.",
+      "scope_and_credit": "Nilanjana Datta, Tony Dorlas, Richard Jozsa and Fabio Benatti posed the conjecture in 2013. Their Proposition 6 and Appendix prove the case of two pure conditional states. Equation (17) uses the identity of König, Renner and Schaffner. TrureTuring issue #18776 gives a later written argument for the stronger linear bound. The fixed TrureTuring declaration ConditionalSubentropyGuessingBound.result proves the full logarithmic inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero priors give zero positive blocks. Singular and mixed states, repeated or zero eigenvalues, and one-dimensional or singleton systems are allowed. The normalized simplex in dimension one has one point and the harmonic correction is empty.",
+      "clause": "povm-guessing",
+      "conclusion": "The compact feasible set is nonempty, since one may always guess a fixed label. The continuous score attains its largest value, so sSup equals the maximum.",
+      "definitions": "Effects are positive semidefinite and sum to the identity. Each real trace score uses the weighted blocks and the exact set of X-labelled POVMs.",
+      "dependencies": "The target uses Mathlib finite matrices, Hermitian eigenvalues, Real.negMulLog, Lebesgue integration, and Real.log. Equation (17) supplies the source identification of minus the logarithm with conditional min-entropy.",
+      "hypotheses": "Positive semidefiniteness of each block and total trace one are equivalent to a normalized classical–quantum ensemble. At a zero-trace block any density state can represent the zero prior.",
+      "nonvacuity": "Trace one forces the alphabet and Hilbert-space basis to be nonempty. Singleton X and B with the sole block equal to the unit matrix is an admissible instance. A deterministic guess at a positive-prior label makes the optimum positive.",
+      "quantifiers": "Every finite X and every finite basis of a complex B, with all normalized positive block families.",
+      "scope_and_credit": "Nilanjana Datta, Tony Dorlas, Richard Jozsa and Fabio Benatti posed the conjecture in 2013. Their Proposition 6 and Appendix prove the case of two pure conditional states. Equation (17) uses the identity of König, Renner and Schaffner. TrureTuring issue #18776 gives a later written argument for the stronger linear bound. The fixed TrureTuring declaration ConditionalSubentropyGuessingBound.result proves the full logarithmic inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero priors give zero positive blocks. Singular and mixed states, repeated or zero eigenvalues, and one-dimensional or singleton systems are allowed. The normalized simplex in dimension one has one point and the harmonic correction is empty.",
+      "clause": "conjecture-2",
+      "conclusion": "The universal target includes arbitrary finite mixed and pure conditional states, including those in Proposition 6.",
+      "definitions": "The joint-minus-marginal subentropy and minus the natural logarithm are precisely the two sides of Conjecture 2.",
+      "dependencies": "The target uses Mathlib finite matrices, Hermitian eigenvalues, Real.negMulLog, Lebesgue integration, and Real.log. Equation (17) supplies the source identification of minus the logarithm with conditional min-entropy.",
+      "hypotheses": "Positive semidefiniteness of each block and total trace one are equivalent to a normalized classical–quantum ensemble. At a zero-trace block any density state can represent the zero prior.",
+      "nonvacuity": "Trace one forces the alphabet and Hilbert-space basis to be nonempty. Singleton X and B with the sole block equal to the unit matrix is an admissible instance. A deterministic guess at a positive-prior label makes the optimum positive.",
+      "quantifiers": "Every finite X and every finite basis of a complex B, with all normalized positive block families.",
+      "scope_and_credit": "Nilanjana Datta, Tony Dorlas, Richard Jozsa and Fabio Benatti posed the conjecture in 2013. Their Proposition 6 and Appendix prove the case of two pure conditional states. Equation (17) uses the identity of König, Renner and Schaffner. TrureTuring issue #18776 gives a later written argument for the stronger linear bound. The fixed TrureTuring declaration ConditionalSubentropyGuessingBound.result proves the full logarithmic inequality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9f8226f0b027940d6f3c76c1c2e8d9703529b7b015a31d0126f72d1550c1e06e",
+  "repository": "lean4human/L4H-20261208-222605-6BE0-DattaConditionalSubentropyGuessingConjecture2",
+  "reviewer_operation": "site-review-f4XOkdrWSs6ezB0AvXjIcwqnmKiSYjxjhctpl49zl7o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read the fixed original paper and verified the authors and journal record. I compared Equations (2)–(4), (13)–(14) and (17) and Conjecture 2 with both decoded publication translations, the frozen manuscript, and the official Target.lean at the registered review commit. The theorem retains the complete state domain, the simplex normalization and the optimal X-labelled POVM score. The inequality is in the stated direction and uses natural logarithms. Proposition 6 addresses two pure conditional states. The paper asks the general question separately as Conjecture 2.",
+  "source_digest": "65ec5c60a667a3092617ccfb2735af8a9d4f602a34a2643c7d24cf884acb098d",
+  "target_id": "proposition"
+}

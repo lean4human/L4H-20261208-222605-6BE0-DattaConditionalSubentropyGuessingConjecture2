@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $X$ be a finite nonempty set and $B$ a nonzero finite-dimensional complex Hilbert space. Let $(p_x)$ be any probability distribution on $X$, and let $\\rho_B^x$ be any density operator on $B$ for each $x\\in X$. Use the classical basis $|x\\rangle$ to define the joint and reduced states.\n$$\n\\rho_{XB}=\\sum_x |x\\rangle\\langle x|\\otimes p_x\\rho_B^x,\\qquad\n\\rho_B=\\sum_x p_x\\rho_B^x.\n$$",
+      "id": "cq-state",
+      "lean_fragment": "∀ (X B : Type) [Fintype X] [DecidableEq X] [Fintype B] [DecidableEq B]\n    (A : X → Matrix B B ℂ) (hA : ∀ x, (A x).PosSemidef),\n    (∑ x, (A x).trace) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a density operator $\\rho$ of dimension $d$ with eigenvalues $\\lambda$, use the subentropy from Eqs. (2)–(4).\n$$\nQ(\\rho)=d\\int_{\\Delta_d} -(\\lambda\\cdot t)\\ln(\\lambda\\cdot t)\\,d\\mu(t)\n             -\\sum_{k=2}^{d}\\frac1k,\\qquad\n\\Delta_d=\\left\\{t\\in\\mathbb R_{\\geq 0}^d:\\sum_i t_i=1\\right\\}.\n$$\n\nHere $\\mu$ is uniform probability measure on $\\Delta_d$, with density $(d-1)!$ in the first $d-1$ coordinates. Use natural logarithms and the convention $0\\ln 0=0$.",
+      "id": "subentropy",
+      "lean_fragment": "/-- The first `n - 1` coordinates of the probability simplex. -/\ndef DattaConditionalSubentropy.simplexCoords (n : ℕ) : Set (Fin (n - 1) → ℝ) :=\n  {y | (∀ i, 0 ≤ y i) ∧ ∑ i, y i ≤ 1}\n\ndef DattaConditionalSubentropy.simplexPoint {n : ℕ} (y : Fin (n - 1) → ℝ)\n    (i : Fin n) : ℝ :=\n  if h : i.val < n - 1 then y ⟨i.val, h⟩ else 1 - ∑ j, y j\n\n/-- The harmonic correction in Eq. (2). -/\nnoncomputable def DattaConditionalSubentropy.harmonicCorrection (n : ℕ) : ℝ :=\n  ∑ k ∈ Finset.Icc 2 n, (1 : ℝ) / k\n\n/-- Subentropy in Eqs. (3) and (4), using all eigenvalues of the state. -/\nnoncomputable def DattaConditionalSubentropy.subentropy {ι : Type} [Fintype ι]\n    [DecidableEq ι] (ρ : Matrix ι ι ℂ) (hρ : ρ.IsHermitian) : ℝ :=\n  let n := Fintype.card ι\n  let eigenvalues := hρ.eigenvalues₀\n  n * ((n - 1).factorial *\n    ∫ y in simplexCoords n, Real.negMulLog (∑ i, eigenvalues i * simplexPoint y i)) -\n    harmonicCorrection n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The guessing probability is the optimal success probability over all POVMs on $B$ with outcomes labelled by $X$.\n$$\np_{\\mathrm{guess}}(X\\mid B)=\\max_{\\{E_x\\}}\\sum_x p_x\\operatorname{Tr}(E_x\\rho_B^x),\n\\qquad E_x\\succeq 0,\\quad \\sum_x E_x=I_B.\n$$",
+      "id": "povm-guessing",
+      "lean_fragment": "noncomputable def DattaConditionalSubentropy.pGuess {X B : Type} [Fintype X] [Fintype B]\n    [DecidableEq B] (A : X → Matrix B B ℂ) : ℝ :=\n  sSup {s | ∃ E : X → Matrix B B ℂ, (∀ x, (E x).PosSemidef) ∧\n    ∑ x, E x = 1 ∧ s = (∑ x, (E x * A x).trace).re}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that every finite classical–quantum state satisfies the following bound.\n$$\nQ(X\\mid B)=Q(\\rho_{XB})-Q(\\rho_B)\\leq -\\ln p_{\\mathrm{guess}}(X\\mid B).\n$$\n\nThe right-hand side is the conditional min-entropy $H_{\\min}(X\\mid B)$ by Eq. (17).",
+      "id": "conjecture-2",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (X B : Type) [Fintype X] [DecidableEq X] [Fintype B] [DecidableEq B]\n    (A : X → Matrix B B ℂ) (hA : ∀ x, (A x).PosSemidef),\n    (∑ x, (A x).trace) = 1 →\n      DattaConditionalSubentropy.subentropy (Matrix.blockDiagonal A)\n        (Matrix.isHermitian_blockDiagonal_iff.mpr fun x => (hA x).isHermitian) -\n      DattaConditionalSubentropy.subentropy (∑ x, A x)\n        (Matrix.posSemidef_sum Finset.univ (fun x _ => hA x)).isHermitian ≤\n      -Real.log (DattaConditionalSubentropy.pGuess A)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2f562967e8568a814849ba726ac36c6730a81fe5",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture gives an upper bound on the optimal guessing probability using the joint and marginal subentropies.",
+      "credit": "Nilanjana Datta, Tony Dorlas, Richard Jozsa and Fabio Benatti posed the conjecture in 2013. Their Proposition 6 and Appendix prove the case of two pure conditional states. Equation (17) uses the identity of König, Renner and Schaffner. TrureTuring issue #18776 gives a later written argument for the stronger linear bound. The fixed TrureTuring declaration ConditionalSubentropyGuessingBound.result proves the full logarithmic inequality.",
+      "motivation": "In a classical–quantum state, guessing the classical label from the quantum register requires optimizing over all POVMs.",
+      "statement": "Show that every finite classical–quantum state satisfies the following bound.\n$$\nQ(X\\mid B)=Q(\\rho_{XB})-Q(\\rho_B)\\leq -\\ln p_{\\mathrm{guess}}(X\\mid B).\n$$\n\nThe right-hand side is the conditional min-entropy $H_{\\min}(X\\mid B)$ by Eq. (17).",
+      "title": "Datta–Dorlas–Jozsa–Benatti Conjecture 2 on conditional subentropy and guessing probability"
+    },
+    "zh": {
+      "contribution": "猜想用联合态与量子边缘态的子熵给出最优猜测概率的上界。",
+      "credit": "Nilanjana Datta、Tony Dorlas、Richard Jozsa 与 Fabio Benatti 于 2013 年提出猜想，并在命题 6 及附录中证明两个纯条件态的情形。式（17）采用 König、Renner 与 Schaffner 的恒等式。TrureTuring 的问题 #18776 给出更强线性界的书面论证，固定声明 ConditionalSubentropyGuessingBound.result 证明完整的对数不等式。",
+      "motivation": "在经典–量子态中，从量子寄存器猜测经典标签的最优成功概率，要在所有以该标签为结果的正算符值测度上取最大值。",
+      "statement": "证明每个有限经典–量子态均满足下列不等式。\n$$\nQ(X\\mid B)=Q(\\rho_{XB})-Q(\\rho_B)\\leq -\\ln p_{\\mathrm{guess}}(X\\mid B).\n$$\n\n式（17）给出右端等于条件最小熵 $H_{\\min}(X\\mid B)$。",
+      "title": "Datta–Dorlas–Jozsa–Benatti 猜想 2 关于条件子熵的猜测概率界"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-222605-6BE0-DattaConditionalSubentropyGuessingConjecture2",
+  "review_scope": {
+    "boundary_cases": "Zero priors give zero positive blocks. Singular and mixed states, repeated or zero eigenvalues, and one-dimensional or singleton systems are allowed. The normalized simplex in dimension one has one point and the harmonic correction is empty.",
+    "correspondence": {
+      "conclusion": "For every such state, Q(ρ_XB) − Q(ρ_B) ≤ −ln p_guess(X|B).",
+      "correspondence": "A_x = p_x ρ_B^x, with p_x the trace of A_x in the reverse direction. The joint block matrix differs from the source tensor ordering by a basis permutation. The compact finite POVM set has a maximum, equal to the real supremum of its real trace scores.",
+      "definitions": "Equations (2)–(4) use the full spectrum, the first d−1 simplex coordinates with factorial density, and the harmonic correction. Equations (13)–(14) take the joint-minus-marginal difference. The optimization ranges over all POVMs on B with labels in X.",
+      "hypotheses": "Positive semidefiniteness of each block and total trace one are equivalent to a normalized classical–quantum ensemble. At a zero-trace block any density state can represent the zero prior.",
+      "reviewer": "site-review-f4XOkdrWSs6ezB0AvXjIcwqnmKiSYjxjhctpl49zl7o",
+      "scope": "The original logarithmic form in Conjecture 2, including all admissible finite classical–quantum states. The following exponential inequality is equivalent. Conjecture 1 concerns a different bipartite inequality.",
+      "source_statement": "arXiv:1310.1312v1, 4 October 2013, §2.5.1, printed and PDF p. 9, Conjecture 2 immediately after Eq. (17)."
+    },
+    "dependencies": "The target uses Mathlib finite matrices, Hermitian eigenvalues, Real.negMulLog, Lebesgue integration, and Real.log. Equation (17) supplies the source identification of minus the logarithm with conditional min-entropy.",
+    "domains": "Every finite X and every finite basis of a complex B, with all normalized positive block families.",
+    "nonvacuity": "Trace one forces the alphabet and Hilbert-space basis to be nonempty. Singleton X and B with the sole block equal to the unit matrix is an admissible instance. A deterministic guess at a positive-prior label makes the optimum positive.",
+    "preparer": "site-publication-2f562967e8568a814849ba726ac36c6730a81fe5",
+    "reviewer": "site-review-f4XOkdrWSs6ezB0AvXjIcwqnmKiSYjxjhctpl49zl7o",
+    "source_sha256": "65ec5c60a667a3092617ccfb2735af8a9d4f602a34a2643c7d24cf884acb098d",
+    "target_digest": "804f34c84399a6cc8e2e80db99ab43bf48c9c6fae68ac72af2252f7264fa786c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nilanjana Datta",
+      "Tony Dorlas",
+      "Richard Jozsa",
+      "Fabio Benatti"
+    ],
+    "locator": "arXiv:1310.1312v1, §2.5.1, p. 9, Conjecture 2 immediately after Eq. (17). Subentropy is given by Eqs. (2)–(4), p. 2, and the c-q state and conditional subentropy by Eqs. (13)–(14), p. 8.",
+    "path": "README.md",
+    "prior_credit": "Datta, Dorlas, Jozsa and Benatti posed the general inequality and gave a proof for two pure conditional states in Proposition 6 and the appendix. Equation (17) credits König, Renner and Schaffner for the operational formula for conditional min-entropy. TrureTuring issue #18776 gives a written argument for the stronger linear bound. TrureTuring's ConditionalSubentropyGuessingBound.result proves the full inequality with the source's simplex integral. It uses POVMGram.cq_conditional_subentropy_guessing, which additionally gives the sharper upper bound by one minus the guessing probability.",
+    "revision": "2f562967e8568a814849ba726ac36c6730a81fe5",
+    "sha256": "65ec5c60a667a3092617ccfb2735af8a9d4f602a34a2643c7d24cf884acb098d"
+  },
+  "source_digest": "65ec5c60a667a3092617ccfb2735af8a9d4f602a34a2643c7d24cf884acb098d",
+  "sources": {
+    "README.md": {
+      "sha256": "65ec5c60a667a3092617ccfb2735af8a9d4f602a34a2643c7d24cf884acb098d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.Log.NegMulLog\nimport Mathlib.MeasureTheory.Integral.Bochner.Set\nimport Mathlib.MeasureTheory.Measure.Lebesgue.Basic\n\nopen MeasureTheory\nopen scoped BigOperators ComplexOrder\n\n/-- The first `n - 1` coordinates of the probability simplex. -/\ndef DattaConditionalSubentropy.simplexCoords (n : ℕ) : Set (Fin (n - 1) → ℝ) :=\n  {y | (∀ i, 0 ≤ y i) ∧ ∑ i, y i ≤ 1}\n\ndef DattaConditionalSubentropy.simplexPoint {n : ℕ} (y : Fin (n - 1) → ℝ)\n    (i : Fin n) : ℝ :=\n  if h : i.val < n - 1 then y ⟨i.val, h⟩ else 1 - ∑ j, y j\n\n/-- The harmonic correction in Eq. (2). -/\nnoncomputable def DattaConditionalSubentropy.harmonicCorrection (n : ℕ) : ℝ :=\n  ∑ k ∈ Finset.Icc 2 n, (1 : ℝ) / k\n\n/-- Subentropy in Eqs. (3) and (4), using all eigenvalues of the state. -/\nnoncomputable def DattaConditionalSubentropy.subentropy {ι : Type} [Fintype ι]\n    [DecidableEq ι] (ρ : Matrix ι ι ℂ) (hρ : ρ.IsHermitian) : ℝ :=\n  let n := Fintype.card ι\n  let eigenvalues := hρ.eigenvalues₀\n  n * ((n - 1).factorial *\n    ∫ y in simplexCoords n, Real.negMulLog (∑ i, eigenvalues i * simplexPoint y i)) -\n    harmonicCorrection n\n\n/-- The optimal score over POVMs on B labelled by the classical register X. -/\nnoncomputable def DattaConditionalSubentropy.pGuess {X B : Type} [Fintype X] [Fintype B]\n    [DecidableEq B] (A : X → Matrix B B ℂ) : ℝ :=\n  sSup {s | ∃ E : X → Matrix B B ℂ, (∀ x, (E x).PosSemidef) ∧\n    ∑ x, E x = 1 ∧ s = (∑ x, (E x * A x).trace).re}\n\n/-- Conjecture 2 of arXiv:1310.1312v1. Each block `A x` is the weighted state on B. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (X B : Type) [Fintype X] [DecidableEq X] [Fintype B] [DecidableEq B]\n    (A : X → Matrix B B ℂ) (hA : ∀ x, (A x).PosSemidef),\n    (∑ x, (A x).trace) = 1 →\n      DattaConditionalSubentropy.subentropy (Matrix.blockDiagonal A)\n        (Matrix.isHermitian_blockDiagonal_iff.mpr fun x => (hA x).isHermitian) -\n      DattaConditionalSubentropy.subentropy (∑ x, A x)\n        (Matrix.posSemidef_sum Finset.univ (fun x _ => hA x)).isHermitian ≤\n      -Real.log (DattaConditionalSubentropy.pGuess A)\n",
+    "state": "preparing",
+    "target_digest": "804f34c84399a6cc8e2e80db99ab43bf48c9c6fae68ac72af2252f7264fa786c"
+  },
+  "target_id": "proposition"
+}
